@@ -933,6 +933,16 @@
    "quickSearch": 1
   },
   {
+   "key": "Easy-EmbyJS",
+   "name": "简易 | Emby免扫4K",
+   "type": 3,
+   "api": "https://gh-proxy.org/https://raw.githubusercontent.com/niubihu1/tvbox/main/js/Emby-Easy.js",
+   "searchable": 1,
+   "changeable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "腾讯视频",
    "name": "📺️企鹅 | 官方",
    "type": 3,
@@ -2215,6 +2225,15 @@
    "changeable": 1
   },
   {
+   "key": "魔都资源",
+   "name": "魔都资源",
+   "type": 1,
+   "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
    "key": "速博资源",
    "name": "速博资源",
    "type": 1,
@@ -2228,6 +2247,15 @@
    "name": "西瓜资源",
    "type": 1,
    "api": "https://xiguazy.tv/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "changeable": 1
+  },
+  {
+   "key": "大众影视",
+   "name": "大众影视",
+   "type": 1,
+   "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "changeable": 1
@@ -2330,6 +2358,45 @@
    "quickSearch": 1
   },
   {
+   "key": "csp_xml_新浪",
+   "name": "❤新浪资源",
+   "type": 1,
+   "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "动作片",
+    "喜剧片",
+    "科幻片",
+    "恐怖片",
+    "爱情片",
+    "剧情片",
+    "战争片",
+    "纪录片",
+    "动漫电影",
+    "大陆剧",
+    "欧美剧",
+    "港澳剧",
+    "韩剧",
+    "台湾剧",
+    "日剧",
+    "海外剧",
+    "泰剧",
+    "体育",
+    "国产动漫",
+    "日韩动漫",
+    "欧美动漫",
+    "港台动漫",
+    "海外动漫",
+    "大陆综艺",
+    "港台综艺",
+    "日韩综艺",
+    "欧美综艺"
+   ],
+   "changeable": 1
+  },
+  {
    "key": "U酷资源風",
    "name": "影视 • 尤酷[直连]",
    "type": 1,
@@ -2413,6 +2480,16 @@
    "changeable": 1
   },
   {
+   "key": "cms_subo",
+   "name": "速播┃资源",
+   "type": 1,
+   "api": "https://subocj.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "changeable": 1
+  },
+  {
    "key": "csp_xml_百度",
    "name": "❤百度",
    "type": 1,
@@ -2454,6 +2531,15 @@
     "日韩综艺",
     "欧美综艺"
    ],
+   "changeable": 1
+  },
+  {
+   "key": "金鹰资源",
+   "name": "金鹰资源(切)",
+   "type": 1,
+   "api": "http://jinyingzy.com/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
    "changeable": 1
   },
   {

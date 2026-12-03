@@ -508,6 +508,15 @@
    "filterable": 1
   },
   {
+   "key": "seed_bdzy",
+   "name": "百度资源",
+   "type": 1,
+   "api": "https://api.apibdzy.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "seed_lzzy",
    "name": "量子资源",
    "type": 1,
@@ -539,6 +548,15 @@
    "name": "豪华资源",
    "type": 1,
    "api": "https://hhzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_ffzy",
+   "name": "非凡资源",
+   "type": 1,
+   "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
