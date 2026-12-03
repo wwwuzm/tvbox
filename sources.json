@@ -1,0 +1,38 @@
+[
+  {
+    "name": "我现在用的多仓(starlink)",
+    "url": "https://api.starlink.fan/api/Fq2RWw.json"
+  },
+  {
+    "name": "香雅情XYQ",
+    "url": "https://fastly.jsdelivr.net/gh/xyq254245/xyqonlinerule@main/XYQTVBox.json"
+  },
+  {
+    "name": "cluntop",
+    "url": "https://raw.githubusercontent.com/cluntop/tvbox/main/box.json"
+  },
+  {
+    "name": "挺好线路",
+    "url": "https://ztha.top/TVBox/thdjk.json"
+  },
+  {
+    "name": "周J线路",
+    "url": "https://raw.githubusercontent.com/zhoujck/config/main/box"
+  },
+  {
+    "name": "qist主线",
+    "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json"
+  },
+  {
+    "name": "一铭聚合",
+    "url": "https://raw.githubusercontent.com/YiMing918/ym-tvbox/main/tvbox-all.json"
+  },
+  {
+    "name": "牛虎精选",
+    "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json"
+  },
+  {
+    "name": "高天流云",
+    "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
+  }
+]

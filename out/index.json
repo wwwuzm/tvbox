@@ -1,0 +1,48 @@
+{
+ "urls": [
+  {
+   "name": "★ 合并精选 · 每日更新",
+   "url": "./config.json"
+  },
+  {
+   "name": "1080p11月2",
+   "url": "./configs/1080p11月2.json"
+  },
+  {
+   "name": "影视仓10月26",
+   "url": "./configs/影视仓10月26.json"
+  },
+  {
+   "name": "香雅情XYQ",
+   "url": "./configs/香雅情XYQ.json"
+  },
+  {
+   "name": "cluntop",
+   "url": "./configs/cluntop.json"
+  },
+  {
+   "name": "挺好线路",
+   "url": "./configs/挺好线路.json"
+  },
+  {
+   "name": "周J线路",
+   "url": "./configs/周J线路.json"
+  },
+  {
+   "name": "qist主线",
+   "url": "./configs/qist主线.json"
+  },
+  {
+   "name": "一铭聚合",
+   "url": "./configs/一铭聚合.json"
+  },
+  {
+   "name": "牛虎精选",
+   "url": "./configs/牛虎精选.json"
+  },
+  {
+   "name": "高天流云",
+   "url": "./configs/高天流云.json"
+  }
+ ]
+}
