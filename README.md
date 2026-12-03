@@ -39,22 +39,22 @@ py -3.12 build.py --check
 
 不加 `--check` 会跳过测活，几秒出结果（用来快速验证结构）。
 
-## 发布到 GitHub（三条通道）
+## 已部署地址
 
-1. 新建一个 **public** 仓库（名字随意，例如 `tvbox`）。
-2. 把本目录所有文件推上去（包含 `.github/workflows/daily.yml`）。
-3. 打开仓库的 Actions 页，允许 workflows，点一次 `Run workflow` 手动跑一遍。
-4. 之后每天 05:00 自动更新。
+仓库：https://github.com/wwwuzm/tvbox
 
-影视仓里填地址（把 `用户名`/`仓库` 换掉）：
+影视仓里填地址：
 
 ```
-主用   https://gh-proxy.org/https://raw.githubusercontent.com/用户名/仓库/main/out/index.json
-备用   https://fastly.jsdelivr.net/gh/用户名/仓库@main/out/index.json
-兜底   https://ghfast.top/https://raw.githubusercontent.com/用户名/仓库/main/out/index.json
+主用   https://gh-proxy.org/https://raw.githubusercontent.com/wwwuzm/tvbox/main/out/index.json
+备用   https://fastly.jsdelivr.net/gh/wwwuzm/tvbox@main/out/index.json
+兜底   https://ghfast.top/https://raw.githubusercontent.com/wwwuzm/tvbox/main/out/index.json
 ```
 
 只想要合并仓、不要多仓，就把 `out/index.json` 换成 `out/config.json`。
+
+`index.json` 里各子仓的地址也走 gh-proxy（实时、无缓存）；
+`index-jsdelivr.json` 里的子仓地址走 jsDelivr，作为整体切走时的备份。
 
 ## 注意
 

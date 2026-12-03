@@ -27,7 +27,7 @@ from urllib.parse import quote, urljoin
 from urllib.request import Request, urlopen
 
 UA = "okhttp/3.12.0"
-MIRRORS = ["", "https://gh-proxy.org/", "https://ghfast.top/"]
+MIRRORS = ["", "https://gh-proxy.org/", "https://ghfast.top/", "https://gh-proxy.com/"]
 TIMEOUT = 15
 
 # 需要剔除的站点特征
@@ -150,6 +150,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="对采集站测活，剔除死站")
     ap.add_argument("--base", default="", help="发布后的根地址，用于生成 index.json 的绝对链接")
+    ap.add_argument("--base2", default="", help="备用通道根地址，生成 index-jsdelivr.json")
     ap.add_argument("--sources", default="sources.json")
     ap.add_argument("--out", default="out")
     ap.add_argument("--workers", type=int, default=12)
@@ -260,19 +261,24 @@ def main():
     with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    # 多仓索引
-    base = args.base.rstrip("/")
-    urls = []
-    if base:
-        urls.append({"name": "★ 合并精选 · 每日更新", "url": f"{base}/config.json"})
-        for it in index_items:
-            urls.append({"name": it["name"], "url": f"{base}/{it['file']}"})
-    else:
-        urls.append({"name": "★ 合并精选 · 每日更新", "url": "./config.json"})
-        for it in index_items:
-            urls.append({"name": it["name"], "url": f"./{it['file']}"})
-    with open(os.path.join(args.out, "index.json"), "w", encoding="utf-8") as f:
-        json.dump({"urls": urls}, f, ensure_ascii=False, indent=1)
+    # 多仓索引（同内容生成两份，子仓地址分别走不同通道）
+    def write_index(filename, base_url):
+        base_url = base_url.rstrip("/")
+        urls = []
+        if base_url:
+            urls.append({"name": "★ 合并精选 · 每日更新", "url": f"{base_url}/config.json"})
+            for it in index_items:
+                urls.append({"name": it["name"], "url": f"{base_url}/{quote(it['file'])}"})
+        else:
+            urls.append({"name": "★ 合并精选 · 每日更新", "url": "./config.json"})
+            for it in index_items:
+                urls.append({"name": it["name"], "url": f"./{it['file']}"})
+        with open(os.path.join(args.out, filename), "w", encoding="utf-8") as f:
+            json.dump({"urls": urls}, f, ensure_ascii=False, indent=1)
+
+    write_index("index.json", args.base)
+    if args.base2:
+        write_index("index-jsdelivr.json", args.base2)
 
     # 报告
     head = [

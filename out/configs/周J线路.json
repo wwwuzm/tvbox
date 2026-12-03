@@ -1,5 +1,5 @@
 {
- "spider": "https://gh-proxy.org/https:/raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt;md5;ae34b27a6f05ce1dbc413f1615ab1960",
+ "spider": "https://raw.githubusercontent.com/zhoujck/config/main/jar/wuao.txt;md5;ae34b27a6f05ce1dbc413f1615ab1960",
  "logo": "./ext/app_icon.png",
  "danmaku": "http://127.0.0.1:2525/danmu?name={name}&epid={episode}",
  "wallpaper": "http://127.0.0.1:9978/proxy?do=AowuWapper&mode=2",
@@ -228,7 +228,7 @@
    "key": "豆瓣",
    "name": "🍬糖果影视🍬",
    "type": 3,
-   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/zhoujck/config/main/js/豆瓣.js",
+   "api": "https://raw.githubusercontent.com/zhoujck/config/main/js/豆瓣.js",
    "searchable": 0,
    "changeable": 1
   },
@@ -249,7 +249,7 @@
    "key": "哔站记录片",
    "name": "🍬哔站记录片",
    "type": 3,
-   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/zhoujck/config/main/js/哔哩纪录片.js",
+   "api": "https://raw.githubusercontent.com/zhoujck/config/main/js/哔哩纪录片.js",
    "searchable": 1,
    "ext": ""
   },
@@ -257,7 +257,7 @@
    "key": "哔站教育",
    "name": "🍬哔站教育",
    "type": 3,
-   "api": "https://gh-proxy.org/https:/raw.githubusercontent.com/zhoujck/config/main/js/哔站教育.js",
+   "api": "https://raw.githubusercontent.com/zhoujck/config/main/js/哔站教育.js",
    "searchable": 0,
    "changeable": 0,
    "ext": "",
@@ -481,8 +481,8 @@
    "api": "csp_Market",
    "searchable": 0,
    "changeable": 0,
-   "jar": "https://gh-proxy.org/https:/raw.githubusercontent.com/zhoujck/config/main/jar/FM.jar",
-   "ext": "https://gh-proxy.org/https:/raw.githubusercontent.com/zhoujck/config/main/ext/market.json"
+   "jar": "https://raw.githubusercontent.com/zhoujck/config/main/jar/FM.jar",
+   "ext": "https://raw.githubusercontent.com/zhoujck/config/main/ext/market.json"
   }
  ]
 }

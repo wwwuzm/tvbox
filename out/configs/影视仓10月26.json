@@ -901,6 +901,48 @@
    "hide": 1
   },
   {
+   "key": "dyttzy",
+   "name": "🍁┃电影┃天堂",
+   "type": 1,
+   "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "短剧",
+    "国产剧",
+    "动作片",
+    "喜剧片",
+    "科幻片",
+    "爱情片",
+    "纪录片",
+    "动画片",
+    "欧美剧",
+    "香港剧"
+   ]
+  },
+  {
+   "key": "bfzy",
+   "name": "🍁┃暴风┃资源",
+   "type": 1,
+   "api": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "categories": [
+    "短剧",
+    "国产剧",
+    "动作片",
+    "喜剧片",
+    "科幻片",
+    "爱情片",
+    "纪录片",
+    "动画片",
+    "欧美剧",
+    "香港剧"
+   ]
+  },
+  {
    "key": "ffzy",
    "name": "🍁┃红牛┃资源",
    "type": 1,
@@ -943,10 +985,10 @@
    ]
   },
   {
-   "key": "mdzy",
-   "name": "🍁┃魔都┃高清",
+   "key": "ckzy",
+   "name": "🍁┃春天┃高清",
    "type": 1,
-   "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
+   "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
@@ -1006,10 +1048,10 @@
    ]
   },
   {
-   "key": "ikun",
-   "name": "🍁┃百度┃高清",
+   "key": "lzi",
+   "name": "🍁┃量子┃高清",
    "type": 1,
-   "api": "http://api.apibdzy.com/api.php/provide/vod/?ac=list",
+   "api": "https://cj.lziapi.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,

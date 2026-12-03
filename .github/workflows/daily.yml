@@ -21,7 +21,8 @@ jobs:
       - name: 抓取 / 过滤 / 测活 / 生成
         run: |
           python build.py --check \
-            --base "https://raw.githubusercontent.com/${{ github.repository }}/main"
+            --base  "https://gh-proxy.org/https://raw.githubusercontent.com/${{ github.repository }}/main/out" \
+            --base2 "https://fastly.jsdelivr.net/gh/${{ github.repository }}@main/out"
 
       - name: 提交结果
         run: |

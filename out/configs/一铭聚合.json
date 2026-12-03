@@ -499,10 +499,19 @@
  ],
  "sites": [
   {
-   "key": "seed_bdzy",
-   "name": "百度资源",
+   "key": "seed_bfzy",
+   "name": "暴风资源",
    "type": 1,
-   "api": "https://api.apibdzy.com/api.php/provide/vod/",
+   "api": "https://bfzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_lzzy",
+   "name": "量子资源",
+   "type": 1,
+   "api": "https://cj.lziapi.com/api.php/provide/vod/",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -544,6 +553,15 @@
    "filterable": 1
   },
   {
+   "key": "seed_ikun",
+   "name": "ikun资源",
+   "type": 1,
+   "api": "https://ikunzyapi.com/api.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "seed_ukzy",
    "name": "U酷资源",
    "type": 1,
@@ -557,6 +575,33 @@
    "name": "淘片资源",
    "type": 1,
    "api": "https://taopianapi.com/cjapi/mc/vod/json.html",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_dytt",
+   "name": "电影天堂",
+   "type": 1,
+   "api": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_xlzy",
+   "name": "新浪资源",
+   "type": 1,
+   "api": "http://api.xinlangapi.com/xinlangapi.php/provide/vod/",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "seed_ryzy",
+   "name": "如意影视",
+   "type": 1,
+   "api": "https://cj.rycjapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
