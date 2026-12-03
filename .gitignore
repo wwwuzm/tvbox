@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 _a.py
+README.md
+out/report.txt
+out/来源分析.txt
