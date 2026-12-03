@@ -33,5 +33,6 @@ jobs:
             echo "内容无变化，跳过提交"
           else
             git commit -m "auto: 更新订阅 $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main || true
             git push
           fi
