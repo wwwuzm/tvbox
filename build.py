@@ -274,6 +274,18 @@ def main():
         with open(os.path.join(args.out, filename), "w", encoding="utf-8") as f:
             json.dump(make_head(kind), f, ensure_ascii=False, indent=1)
 
+    # 轻量版：只留不依赖 jar 的站点（type=1 采集站 + api 直接是 http 脚本）
+    # 不带 spider 字段 → 客户端不会去下 1.9 MB 的 jar，加载只受配置体积影响
+    def no_jar(s):
+        return s.get("type") == 1 or str(s.get("api") or "").startswith("http")
+
+    lean_sites = [dict(s) for s in merged_sites if no_jar(s)]
+    if lean_sites:
+        lean_sites[0]["name"] = f"【更新日期:{stamp}】主线路·轻量"
+    with open(os.path.join(args.out, "config-lean.json"), "w", encoding="utf-8") as f:
+        json.dump({"name": f"【更新日期:{stamp}】主线路·轻量", "sites": lean_sites},
+                  f, ensure_ascii=False, indent=1)
+
     # 多仓索引：只放两条 —— 主线路 + 备用线路
     main_name = f"【{stamp}】主线路"
     bak_name = f"【{stamp}】备用线路"
