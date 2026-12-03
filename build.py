@@ -257,15 +257,19 @@ def main():
     merged_sites = uniq
 
     # 合并单仓
-    merged = {"sites": merged_sites}
+    stamp = time.strftime("%Y%m%d")
+    merged = {
+        "name": f"【更新日期:{stamp}】★ 合并精选 · 每日更新",
+        "sites": merged_sites,
+    }
     if merged_spider:
         merged["spider"] = merged_spider
     with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
     # 多仓索引：只放两条 —— 主通道 + 备用通道，内容都是合并仓
-    main_name = "★ 合并精选 · 每日更新"
-    bak_name = "★ 合并精选 · 每日更新备用"
+    main_name = f"【更新日期:{stamp}】★ 合并精选 · 每日更新"
+    bak_name = f"【更新日期:{stamp}】★ 合并精选 · 每日更新备用"
     urls = []
     if args.base:
         urls.append({"name": main_name, "url": f"{args.base.rstrip('/')}/config.json"})

@@ -1,11 +1,11 @@
 {
  "urls": [
   {
-   "name": "★ 合并精选 · 每日更新",
+   "name": "【更新日期:20261203】★ 合并精选 · 每日更新",
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwwuzm/tvbox/main/out/config.json"
   },
   {
-   "name": "★ 合并精选 · 每日更新备用",
+   "name": "【更新日期:20261203】★ 合并精选 · 每日更新备用",
    "url": "https://fastly.jsdelivr.net/gh/wwwuzm/tvbox@main/out/config.json"
   }
  ]
