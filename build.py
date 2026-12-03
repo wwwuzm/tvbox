@@ -151,6 +151,7 @@ def main():
     ap.add_argument("--check", action="store_true", help="对采集站测活，剔除死站")
     ap.add_argument("--base", default="", help="发布后的根地址，用于生成 index.json 的绝对链接")
     ap.add_argument("--base2", default="", help="备用通道根地址，生成 index-jsdelivr.json")
+    ap.add_argument("--no-split", action="store_true", dest="no_split", help="只出合并仓，不生成各单仓")
     ap.add_argument("--sources", default="sources.json")
     ap.add_argument("--out", default="out")
     ap.add_argument("--workers", type=int, default=12)
@@ -213,14 +214,16 @@ def main():
                     kept = [s for s in kept if alive.get(id(s), True) is not False]
                     alive_note = f"  采集站测活 {ok}/{len(t1)} 通"
 
-            # 独立仓：保持原结构，只去掉要剔除的站点
-            slug = re.sub(r"[^\w\u4e00-\u9fa5-]+", "_", sname)[:40]
-            single = {k: v for k, v in data.items() if k not in ("sites",)}
-            if single.get("spider"):
-                single["spider"] = fix_spider(single["spider"], surl)
-            single["sites"] = [absolutize(dict(s), surl) for s in kept]
-            with open(os.path.join(args.out, "configs", slug + ".json"), "w", encoding="utf-8") as f:
-                json.dump(single, f, ensure_ascii=False, indent=1)
+            # 独立仓（--no-split 时不生成，只要合并仓）
+            if not args.no_split:
+                slug = re.sub(r"[^\w\u4e00-\u9fa5-]+", "_", sname)[:40]
+                single = {k: v for k, v in data.items() if k not in ("sites",)}
+                if single.get("spider"):
+                    single["spider"] = fix_spider(single["spider"], surl)
+                single["sites"] = [absolutize(dict(s), surl) for s in kept]
+                with open(os.path.join(args.out, "configs", slug + ".json"), "w", encoding="utf-8") as f:
+                    json.dump(single, f, ensure_ascii=False, indent=1)
+                index_items.append({"name": sname, "file": f"configs/{slug}.json"})
 
             # 合并用：注入 jar、相对路径转绝对
             spider = fix_spider(data.get("spider"), surl)
@@ -233,7 +236,6 @@ def main():
                     s2["jar"] = spider
                 merged_sites.append(s2)
 
-            index_items.append({"name": sname, "file": f"configs/{slug}.json"})
             grand_keep += len(kept)
             grand_drop += sum(reasons.values())
             detail = "、".join(f"{k}{v}" for k, v in reasons.items()) or "无"
@@ -261,30 +263,24 @@ def main():
     with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    # 多仓索引（同内容生成两份，子仓地址分别走不同通道）
-    def write_index(filename, base_url):
-        base_url = base_url.rstrip("/")
-        urls = []
-        if base_url:
-            urls.append({"name": "★ 合并精选 · 每日更新", "url": f"{base_url}/config.json"})
-            for it in index_items:
-                urls.append({"name": it["name"], "url": f"{base_url}/{quote(it['file'])}"})
-        else:
-            urls.append({"name": "★ 合并精选 · 每日更新", "url": "./config.json"})
-            for it in index_items:
-                urls.append({"name": it["name"], "url": f"./{it['file']}"})
-        with open(os.path.join(args.out, filename), "w", encoding="utf-8") as f:
-            json.dump({"urls": urls}, f, ensure_ascii=False, indent=1)
-
-    write_index("index.json", args.base)
+    # 多仓索引：只放两条 —— 主通道 + 备用通道，内容都是合并仓
+    main_name = "★ 合并精选 · 每日更新"
+    bak_name = "★ 合并精选 · 每日更新备用"
+    urls = []
+    if args.base:
+        urls.append({"name": main_name, "url": f"{args.base.rstrip('/')}/config.json"})
+    else:
+        urls.append({"name": main_name, "url": "./config.json"})
     if args.base2:
-        write_index("index-jsdelivr.json", args.base2)
+        urls.append({"name": bak_name, "url": f"{args.base2.rstrip('/')}/config.json"})
+    with open(os.path.join(args.out, "index.json"), "w", encoding="utf-8") as f:
+        json.dump({"urls": urls}, f, ensure_ascii=False, indent=1)
 
     # 报告
     head = [
         "影视仓订阅构建报告",
         time.strftime("生成时间：%Y-%m-%d %H:%M:%S"),
-        f"上游数量：{len(sources)}    展开后仓库数：{len(index_items)}",
+        f"上游数量：{len(sources)}",
         f"合并仓站点：{len(merged_sites)}（跨源重复去掉 {dup_n}）    共剔除：{grand_drop}",
         f"测活：{'已开启' if args.check else '未开启'}",
         "",
