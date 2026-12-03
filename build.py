@@ -27,7 +27,7 @@ from urllib.parse import quote, urljoin
 from urllib.request import Request, urlopen
 
 UA = "okhttp/3.12.0"
-MIRRORS = ["", "https://gh-proxy.org/", "https://ghfast.top/", "https://gh-proxy.com/"]
+MIRRORS = ["", "https://gh-proxy.org/", "https://hk.gh-proxy.com/", "https://gh-proxy.com/"]
 TIMEOUT = 15
 
 # 需要剔除的站点特征
