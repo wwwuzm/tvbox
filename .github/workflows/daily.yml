@@ -22,7 +22,7 @@ jobs:
         run: |
           python build.py --check --no-split \
             --base  "https://gh-proxy.com/https://raw.githubusercontent.com/${{ github.repository }}/main/out" \
-            --base2 "https://fastly.jsdelivr.net/gh/${{ github.repository }}@main/out"
+            --base2 "https://gh-proxy.org/https://raw.githubusercontent.com/${{ github.repository }}/main/out"
 
       - name: 提交结果
         run: |
