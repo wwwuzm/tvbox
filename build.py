@@ -257,26 +257,33 @@ def main():
     merged_sites = uniq
 
     # 合并单仓
+    # 影视仓首页左上角显示的是配置里的「第一个站点」的名字，所以把日期写进首站
     stamp = time.strftime("%Y%m%d")
-    merged = {
-        "name": f"【更新日期:{stamp}】★ 合并精选 · 每日更新",
-        "sites": merged_sites,
-    }
-    if merged_spider:
-        merged["spider"] = merged_spider
-    with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    # 多仓索引：只放两条 —— 主通道 + 备用通道，内容都是合并仓
-    main_name = f"【更新日期:{stamp}】★ 合并精选 · 每日更新"
-    bak_name = f"【更新日期:{stamp}】★ 合并精选 · 每日更新备用"
+    def make_head(kind):
+        sites = [dict(s) for s in merged_sites]
+        if sites:
+            sites[0]["name"] = f"【更新日期:{stamp}】{kind}"
+        cfg = {"name": f"【更新日期:{stamp}】{kind}"}
+        if merged_spider:
+            cfg["spider"] = merged_spider
+        cfg["sites"] = sites
+        return cfg
+
+    for filename, kind in (("config.json", "主线路"), ("config-bak.json", "备用线路")):
+        with open(os.path.join(args.out, filename), "w", encoding="utf-8") as f:
+            json.dump(make_head(kind), f, ensure_ascii=False, indent=1)
+
+    # 多仓索引：只放两条 —— 主线路 + 备用线路
+    main_name = f"【{stamp}】主线路"
+    bak_name = f"【{stamp}】备用线路"
     urls = []
     if args.base:
         urls.append({"name": main_name, "url": f"{args.base.rstrip('/')}/config.json"})
     else:
         urls.append({"name": main_name, "url": "./config.json"})
     if args.base2:
-        urls.append({"name": bak_name, "url": f"{args.base2.rstrip('/')}/config.json"})
+        urls.append({"name": bak_name, "url": f"{args.base2.rstrip('/')}/config-bak.json"})
     with open(os.path.join(args.out, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"urls": urls}, f, ensure_ascii=False, indent=1)
 
