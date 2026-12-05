@@ -1,11 +1,11 @@
 {
  "urls": [
   {
-   "name": "【20261204】主线路",
+   "name": "【20261205】主线路",
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwwuzm/tvbox/main/out/config.json"
   },
   {
-   "name": "【20261204】备用线路",
+   "name": "【20261205】备用线路",
    "url": "https://gh-proxy.org/https://raw.githubusercontent.com/wwwuzm/tvbox/main/out/config-bak.json"
   }
  ]
